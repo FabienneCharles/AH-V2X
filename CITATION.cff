@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use AH-V2X in your research, please cite this software and the associated paper."
+title: "AH-V2X: Adaptive Hybrid V2X Communication Architecture"
+type: software
+
+authors:
+  - family-names: "Charles"
+    given-names: "Fabienne"
+  - family-names: "Arantes"
+    given-names: "David"
+
+repository-code: "https://github.com/FabienneCharles/AH-V2X"
+license: MIT
+version: 1.0.0
+date-released: 2026-08-16
+
+keywords:
+  - V2X
+  - vehicular networks
+  - IEEE 802.11p
+  - LoRa
+  - adaptive communication
+  - heterogeneous networks
+  - VANET
+  - LPWAN
+
+abstract: >-
+  AH-V2X is a requirement-aware hybrid V2X communication architecture
+  integrating IEEE 802.11p and LoRa. Its Adaptive Communication Manager
+  performs message-level runtime selection among IEEE 802.11p, LoRa,
+  and selective Dual transmission according to application requirements
+  and recent interface observations.

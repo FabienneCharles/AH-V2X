@@ -2,7 +2,7 @@
 # OMNeT++/OMNEST Makefile for ahv2x
 #
 # This file was generated with the command:
-#  opp_makemake -f --deep -o ahv2x -I../inet-4.5.4/src -I../flora-1.2.0/src -I../veins-5.3.1/src -I../veins-5.3.1/subprojects/veins_inet/src -L../inet-4.5.4/src -L../flora-1.2.0/src -L../veins-5.3.1/out/clang-release/src -L../veins-5.3.1/subprojects/veins_inet/out/clang-release/src -lINET -lflora -lveins -lveins_inet
+#  opp_makemake -f --deep -o ahv2x -I../../inet-4.5.4/src -I../../flora-1.2.0/src -I../../veins-5.3.1/src -I../../veins-5.3.1/subprojects/veins_inet/src -L../../inet-4.5.4/src -L../../flora-1.2.0/src -L../../veins-5.3.1/out/clang-release/src -L../../veins-5.3.1/subprojects/veins_inet/out/clang-release/src -lINET -lflora -lveins -lveins_inet
 #
 
 # Name of target to be created (-o option)
@@ -19,13 +19,13 @@ USERIF_LIBS = $(ALL_ENV_LIBS) # that is, $(QTENV_LIBS) $(CMDENV_LIBS)
 #USERIF_LIBS = $(QTENV_LIBS)
 
 # C++ include paths (with -I)
-INCLUDE_PATH = -I../inet-4.5.4/src -I../flora-1.2.0/src -I../veins-5.3.1/src -I../veins-5.3.1/subprojects/veins_inet/src
+INCLUDE_PATH = -I../../inet-4.5.4/src -I../../flora-1.2.0/src -I../../veins-5.3.1/src -I../../veins-5.3.1/subprojects/veins_inet/src
 
 # Additional object and library files to link with
 EXTRA_OBJS =
 
 # Additional libraries (-L, -l options)
-LIBS = $(LDFLAG_LIBPATH)../inet-4.5.4/src $(LDFLAG_LIBPATH)../flora-1.2.0/src $(LDFLAG_LIBPATH)../veins-5.3.1/out/clang-release/src $(LDFLAG_LIBPATH)../veins-5.3.1/subprojects/veins_inet/out/clang-release/src  -lINET -lflora -lveins -lveins_inet
+LIBS = $(LDFLAG_LIBPATH)../../inet-4.5.4/src $(LDFLAG_LIBPATH)../../flora-1.2.0/src $(LDFLAG_LIBPATH)../../veins-5.3.1/out/clang-release/src $(LDFLAG_LIBPATH)../../veins-5.3.1/subprojects/veins_inet/out/clang-release/src  -lINET -lflora -lveins -lveins_inet
 
 # Output directory
 PROJECT_OUTPUT_DIR = out
@@ -60,7 +60,7 @@ include $(CONFIGFILE)
 # Simulation kernel and user interface libraries
 OMNETPP_LIBS = $(OPPMAIN_LIB) $(USERIF_LIBS) $(KERNEL_LIBS) $(SYS_LIBS)
 ifneq ($(PLATFORM),win32)
-LIBS += -Wl,-rpath,$(abspath ../inet-4.5.4/src) -Wl,-rpath,$(abspath ../flora-1.2.0/src) -Wl,-rpath,$(abspath ../veins-5.3.1/out/clang-release/src) -Wl,-rpath,$(abspath ../veins-5.3.1/subprojects/veins_inet/out/clang-release/src)
+LIBS += -Wl,-rpath,$(abspath ../../inet-4.5.4/src) -Wl,-rpath,$(abspath ../../flora-1.2.0/src) -Wl,-rpath,$(abspath ../../veins-5.3.1/out/clang-release/src) -Wl,-rpath,$(abspath ../../veins-5.3.1/subprojects/veins_inet/out/clang-release/src)
 endif
 
 COPTS = $(CFLAGS) $(IMPORT_DEFINES)  $(INCLUDE_PATH) -I$(OMNETPP_INCL_DIR)
