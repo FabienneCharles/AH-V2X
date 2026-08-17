@@ -35,3 +35,8 @@ run
 # Python cache
 __pycache__/
 *.pyc
+
+# Runtime-generated packet maps
+simulation/distance_tx.csv
+simulation/rx_packet_map.csv
+simulation/tx_packet_map.csv
