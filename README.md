@@ -35,42 +35,47 @@ The simulations were executed in a Linux environment.
 
 ```text
 AH-V2X/
-├── simulation/
-│   ├── AdaptiveCommunicationManager.cc
-│   ├── AdaptiveCommunicationManager.ned
-│   ├── AHV2X11pVehicleApp.cc
-│   ├── AHV2X11pVehicleApp.h
-│   ├── AHV2X11pVehicleApp.ned
-│   ├── AHV2X11pRSUApp.cc
-│   ├── AHV2X11pRSUApp.h
-│   ├── AHV2X11pRSUApp.ned
-│   ├── AHV2XVehicle.ned
-│   ├── AHV2XLoRaNic.ned
-│   ├── AHV2XInetMobility.ned
-│   ├── AHV2XScenario.ned
-│   ├── RSUExampleScenario.ned
-│   ├── omnetpp.ini
-│   └── SUMO scenario files
-│
-├── scripts/
-│   ├── run_11p_distance_sweep.sh
-│   ├── run_distance_sweep.sh
-│   ├── refine_11p_500_600.sh
-│   ├── run_load_11p_sweep.sh
-│   ├── run_load_11p_final_sweep.sh
-│   └── run_load_lora_final_sweep.sh
-│
-├── results-summary/
-│   ├── distance11p_refined_summary.csv
-│   ├── distance11p_summary.csv
-│   ├── distance_sweep_summary.csv
-│   ├── sf_distance_summary.csv
-│   ├── load11p_final_summary.csv
-│   ├── loadlora_final_summary.csv
-│   └── final_common_results.csv
-│
-└── README.md
-�```
+|-- simulation/
+|   |-- AdaptiveCommunicationManager.cc
+|   |-- AdaptiveCommunicationManager.ned
+|   |-- AHV2X11pVehicleApp.cc
+|   |-- AHV2X11pVehicleApp.h
+|   |-- AHV2X11pVehicleApp.ned
+|   |-- AHV2X11pRSUApp.cc
+|   |-- AHV2X11pRSUApp.h
+|   |-- AHV2X11pRSUApp.ned
+|   |-- AHV2XVehicle.ned
+|   |-- AHV2XLoRaNic.ned
+|   |-- AHV2XInetMobility.ned
+|   |-- AHV2XScenario.ned
+|   |-- RSUExampleScenario.ned
+|   |-- omnetpp.ini
+|   `-- SUMO scenario files
+|
+|-- scripts/
+|   |-- run_11p_distance_sweep.sh
+|   |-- run_distance_sweep.sh
+|   |-- refine_11p_500_600.sh
+|   |-- run_load_11p_sweep.sh
+|   |-- run_load_11p_final_sweep.sh
+|   `-- run_load_lora_final_sweep.sh
+|
+|-- results-summary/
+|   |-- distance11p_refined_summary.csv
+|   |-- distance11p_summary.csv
+|   |-- distance_sweep_summary.csv
+|   |-- sf_distance_summary.csv
+|   |-- load11p_final_summary.csv
+|   |-- loadlora_final_summary.csv
+|   `-- final_common_results.csv
+|
+|-- docs/
+|   `-- REPRODUCIBILITY.md
+|
+|-- CITATION.cff
+|-- LICENSE
+`-- README.md
+```
 
 ---
 
