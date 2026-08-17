@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+
+<launch>
+    <copy file="density.net.xml"/>
+    <copy file="adaptive_dynamic.rou.xml"/>
+    <copy file="adaptive_dynamic.sumo.cfg" type="config"/>
+</launch>

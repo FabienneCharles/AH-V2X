@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+
+<launch>
+    <copy file="density.net.xml"/>
+    <copy file="adaptive_11p.rou.xml"/>
+    <copy file="adaptive_11p.sumo.cfg" type="config"/>
+</launch>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes>
+
+    <vType id="dynamicVType"
+           accel="2.6"
+           decel="4.5"
+           sigma="0"
+           length="5"
+           minGap="1"
+           maxSpeed="5.0"/>
+
+    <route id="dynamicRoute"
+           edges="distanceEdge"/>
+
+    <vehicle id="veh0"
+             type="dynamicVType"
+             route="dynamicRoute"
+             depart="0"
+             departPos="1800"
+             departSpeed="5.0">
+
+        <stop lane="distanceEdge_0"
+              endPos="2750"
+              duration="130"/>
+
+    </vehicle>
+
+</routes>

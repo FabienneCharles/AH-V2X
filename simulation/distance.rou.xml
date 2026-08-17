@@ -1,0 +1,25 @@
+<routes>
+
+    <vType id="vtype0"
+           accel="2.6"
+           decel="4.5"
+           sigma="0"
+           length="5"
+           maxSpeed="13.89"/>
+
+    <route id="distanceRoute"
+           edges="distanceEdge"/>
+
+    <vehicle id="veh0"
+             type="vtype0"
+             route="distanceRoute"
+             depart="0"
+             departPos="1375"
+             departSpeed="0">
+
+        <stop lane="distanceEdge_0"
+              endPos="1375"
+              duration="610"/>
+    </vehicle>
+
+</routes>

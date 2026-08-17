@@ -1,0 +1,37 @@
+# OMNeT++ build output
+out/
+work/
+tmp/
+
+# OMNeT++ raw simulation results
+*.vec
+*.vci
+*.sca
+
+# Logs
+*.log
+
+# Generated executables
+ahv2x
+run
+
+# Editor/system files
+*~
+*.swp
+*.swo
+.DS_Store
+
+# Development backups
+*.bak
+*.bak_*
+*.before-*
+*.STABLE-*
+*.bridge-compiles
+*.sf7-backup
+
+# Local IDE settings
+.qtenvrc
+
+# Python cache
+__pycache__/
+*.pyc

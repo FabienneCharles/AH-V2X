@@ -1,0 +1,7 @@
+<edges>
+    <edge id="distanceEdge"
+          from="n0"
+          to="n1"
+          numLanes="1"
+          speed="13.89"/>
+</edges>

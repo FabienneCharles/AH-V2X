@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+
+<launch>
+    <copy file="density.net.xml" />
+    <copy file="density.rou.xml" />
+    <copy file="density.sumo.cfg" type="config" />
+</launch>
