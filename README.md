@@ -272,10 +272,13 @@ docs/REPRODUCIBILITY.md
 
 ## Citation
 
-If you use AH-V2X in academic work, please cite the accompanying paper and the
-archived software release.
+If you use AH-V2X in academic work, please cite the archived software release:
 
-A persistent Zenodo DOI will be added after the archival release is created.
+Charles, F., & Arantes, D. (2026). AH-V2X: Adaptive Hybrid V2X Communication
+Architecture (Version 1.0.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.21971958
+
+The accompanying research paper is currently under submission.
 
 ---
 
