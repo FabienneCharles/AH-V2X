@@ -20,6 +20,7 @@ simple AdaptiveCommunicationManager
         int observationWindow = default(20);
         int learningDecisionLimit = default(20);
         int explorationPeriod = default(10);
+        bool exp01DiagnosticsEnabled = default(false);
 
         // Utility-aware interface-selection parameters
         double utilityWeightReliability = default(0.5);

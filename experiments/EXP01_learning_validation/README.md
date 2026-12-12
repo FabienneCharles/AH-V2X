@@ -9,3 +9,8 @@ Phase A evidence package, 2026-12-12. Proposed repository destination: `experime
 - `evidence_sha256.txt`: input archive checksums. Original archives are not included; preserve separately.
 
 Status: Phase A completed within the available evidence; Phase B pending. Exact historical executable identity, full external dependency provenance and runtime validation remain unresolved. Do not overwrite or replace the original published results. Review before committing these files to the revision branch.
+
+
+## Phase B validation update
+
+2026-12-12: B01-B12 passed within the selected regression scope. Phase B documentation and evidence inventory are available in `phase_b_validation.md`, `phase_b_validation.csv` and `phase_b_evidence_sha256.txt`. Use `parse_diagnostics.py` for log extraction and `validate_phase_b_results.py` to recheck the saved regression matrix. This update supersedes the earlier Phase B pending status above. Git integration and subsequent EXP01 phases are not established by this documentation.

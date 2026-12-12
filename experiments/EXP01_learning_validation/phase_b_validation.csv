@@ -1,0 +1,9 @@
+case,configuration,omnetSeedSet,sumoSeed,scalarStatisticBlocks,scalarRecords,vectorDeclarations,vectorSamples,configurationRecords,decisionRecords,txRecords,feedbackRecords,pendingRecords,terminationRecords,criticalMessages,telemetryMessages,selectionRequestMismatches,txPacketMap,rxPacketMap,distanceTx,status
+nominal_seed0,FinalCommonAdaptive,0,0,374,353,119,20146,1,30,30,51,0,1,0,30,0,IDENTICAL,IDENTICAL,IDENTICAL,PASS
+nominal_seed1,FinalCommonAdaptive,1,0,374,353,119,20202,1,30,30,51,0,1,0,30,0,IDENTICAL,IDENTICAL,IDENTICAL,PASS
+fixed_11p,FinalCommon11pOnly,0,0,372,351,117,19519,1,30,30,30,0,1,0,30,0,ABSENT_IN_BOTH,ABSENT_IN_BOTH,IDENTICAL,PASS
+fixed_lora,FinalCommonLoRaOnly,0,0,374,353,119,20439,1,30,30,30,0,1,0,30,0,IDENTICAL,IDENTICAL,IDENTICAL,PASS
+fixed_dual,FinalCommonStaticHybrid,0,0,374,353,119,20387,1,30,30,60,0,1,0,30,0,IDENTICAL,IDENTICAL,IDENTICAL,PASS
+mixed_utility,MixedComplementaryUtility,0,0,374,353,119,21551,1,60,60,94,0,1,17,43,0,IDENTICAL,IDENTICAL,IDENTICAL,PASS
+mixed_best_link,MixedComplementaryBestLink,0,0,374,353,119,21565,1,60,60,83,0,1,17,43,0,IDENTICAL,IDENTICAL,IDENTICAL,PASS
+dynamic_adaptive,DynamicAdaptive,0,0,374,353,119,20865,1,60,60,98,0,1,0,60,0,IDENTICAL,IDENTICAL,IDENTICAL,PASS

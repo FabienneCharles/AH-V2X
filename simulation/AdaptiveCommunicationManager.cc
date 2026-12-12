@@ -1,4 +1,4 @@
-
+#include "omnetpp/cconfiguration.h"
 #include "inet/common/packet/Packet.h"
 #include "inet/common/packet/chunk/BytesChunk.h"
 
@@ -26,6 +26,7 @@ class AdaptiveCommunicationManager : public cSimpleModule
 
       bool pending11p = false;
       bool pendingLoRa = false;
+      bool exp01DiagnosticsEnabled = false;
 
       // ============================================================
       // Requirement Satisfaction Ratio (RSR)
@@ -264,6 +265,9 @@ class AdaptiveCommunicationManager : public cSimpleModule
         // Parameters
         // ============================================================
 
+        exp01DiagnosticsEnabled =
+            par("exp01DiagnosticsEnabled").boolValue();
+
         messageInterval = par("messageInterval");
         payloadBytes = par("payloadBytes");
 
@@ -355,6 +359,102 @@ class AdaptiveCommunicationManager : public cSimpleModule
         radio->loRaCR = 1;
         radio->loRaUseHeader = true;
 
+        if (exp01DiagnosticsEnabled) {
+            const std::string strategyMode =
+                par("strategyMode").stdstringValue();
+
+            const std::string trafficMode =
+                par("trafficMode").stdstringValue();
+
+            const simtime_t criticalLatency =
+                par("criticalLatency");
+
+            const simtime_t telemetryLatency =
+                par("telemetryLatency");
+
+            cConfigurationEx *config =
+                dynamic_cast<cConfigurationEx *>(
+                    getEnvir()->getConfig());
+
+            const char *runIdentifierValue =
+                config != nullptr
+                ? config->getVariable(CFGVAR_RUNID)
+                : nullptr;
+
+            const std::string runIdentifier =
+                runIdentifierValue != nullptr &&
+                runIdentifierValue[0] != '\0'
+                ? runIdentifierValue
+                : "unavailable";
+
+            const char *configNameValue =
+                config != nullptr
+                ? config->getActiveConfigName()
+                : nullptr;
+
+            const std::string configName =
+                configNameValue != nullptr &&
+                configNameValue[0] != '\0'
+                ? configNameValue
+                : "unavailable";
+
+            const int runNumber =
+                config != nullptr
+                ? config->getActiveRunNumber()
+                : -1;
+
+            const char *seedSetValue =
+                config != nullptr
+                ? config->getVariable(CFGVAR_SEEDSET)
+                : nullptr;
+
+            const std::string seedSet =
+                seedSetValue != nullptr &&
+                seedSetValue[0] != '\0'
+                ? seedSetValue
+                : "unavailable";
+
+            EV_INFO
+                << "[EXP01_CONFIG]"
+                << " runIdentifier=" << runIdentifier
+                << " configName=" << configName
+                << " runNumber=" << runNumber
+                << " seedSet=" << seedSet
+                << " acmModuleId=" << getId()
+                << " acmModulePath=" << getFullPath()
+                << " vehicleIdentifier=" << getParentModule()->getFullName()
+                << " initTime=" << simTime()
+                << " initTimeUnit=s"
+                << " strategyMode=" << strategyMode
+                << " trafficMode=" << trafficMode
+                << " observationWindow=" << reliabilityWindow
+                << " learningDecisionLimit=" << learningDecisionLimit
+                << " explorationPeriod=" << explorationPeriod
+                << " criticalReliability=" << par("criticalReliability").doubleValue()
+                << " criticalLatency=" << criticalLatency.dbl()
+                << " criticalLatencyUnit=s"
+                << " telemetryReliability=" << par("telemetryReliability").doubleValue()
+                << " telemetryLatency=" << telemetryLatency.dbl()
+                << " telemetryLatencyUnit=s"
+                << " criticalMessageProbability=" << criticalMessageProbability
+                << " messageInterval=" << messageInterval.dbl()
+                << " messageIntervalUnit=s"
+                << " payloadBytes=" << payloadBytes
+                << " payloadUnit=bytes"
+                << " acmConfiguredSpreadingFactor=" << spreadingFactor
+                << " reliabilityTimeout11p=" << reliabilityTimeout11p.dbl()
+                << " reliabilityTimeout11pUnit=s"
+                << " reliabilityTimeoutLoRa=" << reliabilityTimeoutLoRa.dbl()
+                << " reliabilityTimeoutLoRaUnit=s"
+                << " utilityWeightReliability=" << par("utilityWeightReliability").doubleValue()
+                << " utilityWeightLatency=" << par("utilityWeightLatency").doubleValue()
+                << " utilityWeightCost=" << par("utilityWeightCost").doubleValue()
+                << " utilityCost11p=" << par("utilityCost11p").doubleValue()
+                << " utilityCostLoRa=" << par("utilityCostLoRa").doubleValue()
+                << " radioConfiguredSpreadingFactor=" << radio->loRaSF
+                << "\n";
+        }
+
 
         // ============================================================
         // Packet generation timer
@@ -409,6 +509,23 @@ class AdaptiveCommunicationManager : public cSimpleModule
 
         if (msg == timeout11p) {
 
+            if (exp01DiagnosticsEnabled) {
+                EV_INFO
+                    << "[EXP01_FEEDBACK]"
+                    << " acmModuleId=" << getId()
+                    << " acmModulePath=" << getFullPath()
+                    << " simulationTime=" << simTime()
+                    << " simulationTimeUnit=s"
+                    << " interface=IEEE80211P"
+                    << " eventType=TIMEOUT"
+                    << " outcome=" << (pending11p ? "TIMEOUT_APPLIED" : "IGNORED_NO_PENDING")
+                    << " contextGenerated=" << generated
+                    << " contextMessageClass=" << (currentMessageIsCritical ? "CRITICAL" : "TELEMETRY")
+                    << " pendingBefore=" << (pending11p ? 1 : 0)
+                    << " correlation=UNVERIFIED"
+                    << "\n";
+            }
+
             if (pending11p) {
                 pending11p = false;
                 report11pResult(false);
@@ -424,6 +541,23 @@ class AdaptiveCommunicationManager : public cSimpleModule
         }
 
         if (msg == timeoutLoRa) {
+
+            if (exp01DiagnosticsEnabled) {
+                EV_INFO
+                    << "[EXP01_FEEDBACK]"
+                    << " acmModuleId=" << getId()
+                    << " acmModulePath=" << getFullPath()
+                    << " simulationTime=" << simTime()
+                    << " simulationTimeUnit=s"
+                    << " interface=LORA"
+                    << " eventType=TIMEOUT"
+                    << " outcome=" << (pendingLoRa ? "TIMEOUT_APPLIED" : "IGNORED_NO_PENDING")
+                    << " contextGenerated=" << generated
+                    << " contextMessageClass=" << (currentMessageIsCritical ? "CRITICAL" : "TELEMETRY")
+                    << " pendingBefore=" << (pendingLoRa ? 1 : 0)
+                    << " correlation=UNVERIFIED"
+                    << "\n";
+            }
 
             if (pendingLoRa) {
                 pendingLoRa = false;
@@ -468,6 +602,22 @@ class AdaptiveCommunicationManager : public cSimpleModule
                 EV_INFO
                     << "[AHV2X-ACM] ownLoRaAddress="
                     << ownLoRaAddress
+                    << "\n";
+            }
+
+            if (exp01DiagnosticsEnabled && (pending11p || pendingLoRa)) {
+                EV_INFO
+                    << "[EXP01_PENDING]"
+                    << " acmModuleId=" << getId()
+                    << " acmModulePath=" << getFullPath()
+                    << " simulationTime=" << simTime()
+                    << " simulationTimeUnit=s"
+                    << " eventType=NEW_GENERATION_WITH_PENDING"
+                    << " contextGenerated=" << generated
+                    << " contextMessageClass=" << (currentMessageIsCritical ? "CRITICAL" : "TELEMETRY")
+                    << " pending11p=" << (pending11p ? 1 : 0)
+                    << " pendingLoRa=" << (pendingLoRa ? 1 : 0)
+                    << " correlation=UNVERIFIED"
                     << "\n";
             }
 
@@ -673,6 +823,7 @@ class AdaptiveCommunicationManager : public cSimpleModule
 
             bool use11p = false;
             bool useLoRa = false;
+            const char *decisionReason = "UNCLASSIFIED";
 
             const std::string strategyMode =
                 par("strategyMode").stdstringValue();
@@ -682,6 +833,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                 use11p = true;
                 selected11p++;
 
+                if (exp01DiagnosticsEnabled)
+                    decisionReason = "FIXED_STRATEGY";
                 EV_INFO
                     << "[AHV2X-ACM] decision=11P"
                     << " reason=FIXED_STRATEGY"
@@ -692,6 +845,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                 useLoRa = true;
                 selectedLoRa++;
 
+                if (exp01DiagnosticsEnabled)
+                    decisionReason = "FIXED_STRATEGY";
                 EV_INFO
                     << "[AHV2X-ACM] decision=LORA"
                     << " reason=FIXED_STRATEGY"
@@ -703,6 +858,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                 useLoRa = true;
                 selectedDual++;
 
+                if (exp01DiagnosticsEnabled)
+                    decisionReason = "STATIC_HYBRID";
                 EV_INFO
                     << "[AHV2X-ACM] decision=DUAL"
                     << " reason=STATIC_HYBRID"
@@ -729,6 +886,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                     useLoRa = true;
                     selectedDual++;
 
+                    if (exp01DiagnosticsEnabled)
+                        decisionReason = "LEARNING";
                     EV_INFO
                         << "[AHV2X-UTILITY] decision=DUAL"
                         << " reason=LEARNING"
@@ -764,6 +923,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                         useLoRa = true;
                         selectedDual++;
 
+                        if (exp01DiagnosticsEnabled)
+                            decisionReason = "EXPLORATION";
                         EV_INFO
                             << "[AHV2X-UTILITY] decision=DUAL"
                             << " reason=EXPLORATION"
@@ -851,6 +1012,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                             selected11p++;
                             utility11pWins++;
 
+                            if (exp01DiagnosticsEnabled)
+                                decisionReason = "MAX_UTILITY";
                             EV_INFO
                                 << "[AHV2X-UTILITY] decision=11P"
                                 << " reason=MAX_UTILITY"
@@ -868,6 +1031,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                             selectedLoRa++;
                             utilityLoRaWins++;
 
+                            if (exp01DiagnosticsEnabled)
+                                decisionReason = "MAX_UTILITY";
                             EV_INFO
                                 << "[AHV2X-UTILITY] decision=LORA"
                                 << " reason=MAX_UTILITY"
@@ -885,6 +1050,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                         use11p = true;
                         selected11p++;
 
+                        if (exp01DiagnosticsEnabled)
+                            decisionReason = "ONLY_FEASIBLE";
                         EV_INFO
                             << "[AHV2X-UTILITY] decision=11P"
                             << " reason=ONLY_FEASIBLE"
@@ -897,6 +1064,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                         useLoRa = true;
                         selectedLoRa++;
 
+                        if (exp01DiagnosticsEnabled)
+                            decisionReason = "ONLY_FEASIBLE";
                         EV_INFO
                             << "[AHV2X-UTILITY] decision=LORA"
                             << " reason=ONLY_FEASIBLE"
@@ -916,6 +1085,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                         useLoRa = true;
                         selectedDual++;
 
+                        if (exp01DiagnosticsEnabled)
+                            decisionReason = "NO_SINGLE_FEASIBLE";
                         EV_INFO
                             << "[AHV2X-UTILITY] decision=DUAL"
                             << " reason=NO_SINGLE_FEASIBLE"
@@ -953,6 +1124,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                     useLoRa = true;
                     selectedDual++;
 
+                    if (exp01DiagnosticsEnabled)
+                        decisionReason = "LEARNING";
                     EV_INFO
                         << "[AHV2X-BESTLINK] decision=DUAL"
                         << " reason=LEARNING"
@@ -975,6 +1148,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                         useLoRa = true;
                         selectedDual++;
 
+                        if (exp01DiagnosticsEnabled)
+                            decisionReason = "EXPLORATION";
                         EV_INFO
                             << "[AHV2X-BESTLINK] decision=DUAL"
                             << " reason=EXPLORATION"
@@ -1021,6 +1196,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                             use11p = true;
                             selected11p++;
 
+                            if (exp01DiagnosticsEnabled)
+                                decisionReason = "BEST_LINK";
                             EV_INFO
                                 << "[AHV2X-BESTLINK] decision=11P"
                                 << " reason=BEST_LINK"
@@ -1035,6 +1212,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                             useLoRa = true;
                             selectedLoRa++;
 
+                            if (exp01DiagnosticsEnabled)
+                                decisionReason = "BEST_LINK";
                             EV_INFO
                                 << "[AHV2X-BESTLINK] decision=LORA"
                                 << " reason=BEST_LINK"
@@ -1068,6 +1247,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                     useLoRa = true;
                     selectedDual++;
 
+                    if (exp01DiagnosticsEnabled)
+                        decisionReason = "LEARNING";
                     EV_INFO
                         << "[AHV2X-ACM] decision=DUAL"
                         << " reason=LEARNING"
@@ -1105,6 +1286,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                         useLoRa = true;
                         selectedDual++;
 
+                        if (exp01DiagnosticsEnabled)
+                            decisionReason = "EXPLORATION";
                         EV_INFO
                             << "[AHV2X-ACM] decision=DUAL"
                             << " reason=EXPLORATION"
@@ -1128,6 +1311,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                             use11p = true;
                             selected11p++;
 
+                            if (exp01DiagnosticsEnabled)
+                                decisionReason = "LOWER_DELAY";
                             EV_INFO
                                 << "[AHV2X-ACM] decision=11P"
                                 << " reason=LOWER_DELAY"
@@ -1142,6 +1327,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                             useLoRa = true;
                             selectedLoRa++;
 
+                            if (exp01DiagnosticsEnabled)
+                                decisionReason = "LOWER_DELAY";
                             EV_INFO
                                 << "[AHV2X-ACM] decision=LORA"
                                 << " reason=LOWER_DELAY"
@@ -1157,6 +1344,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                         use11p = true;
                         selected11p++;
 
+                        if (exp01DiagnosticsEnabled)
+                            decisionReason = "ONLY_FEASIBLE";
                         EV_INFO
                             << "[AHV2X-ACM] decision=11P"
                             << " reason=ONLY_FEASIBLE"
@@ -1169,6 +1358,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                         useLoRa = true;
                         selectedLoRa++;
 
+                        if (exp01DiagnosticsEnabled)
+                            decisionReason = "ONLY_FEASIBLE";
                         EV_INFO
                             << "[AHV2X-ACM] decision=LORA"
                             << " reason=ONLY_FEASIBLE"
@@ -1188,6 +1379,8 @@ class AdaptiveCommunicationManager : public cSimpleModule
                         useLoRa = true;
                         selectedDual++;
 
+                        if (exp01DiagnosticsEnabled)
+                            decisionReason = "NO_SINGLE_FEASIBLE";
                         EV_INFO
                             << "[AHV2X-ACM] decision=DUAL"
                             << " reason=NO_SINGLE_FEASIBLE"
@@ -1231,9 +1424,44 @@ class AdaptiveCommunicationManager : public cSimpleModule
                     telemetrySelectedLoRa++;
             }
 
+
+            // EXP01 decision-level diagnostics.
+            if (exp01DiagnosticsEnabled) {
+                const long decisionIndex =
+                    selected11p + selectedLoRa + selectedDual;
+
+                const char *selectedInterface =
+                    use11p && useLoRa ? "DUAL" :
+                    use11p ? "IEEE80211P" :
+                    useLoRa ? "LORA" : "NONE";
+
+                EV_INFO
+                    << "[EXP01_DECISION]"
+                    << " decisionIndex=" << decisionIndex
+                    << " simulationTime=" << simTime()
+                    << " simulationTimeUnit=s"
+                    << " acmModuleId=" << getId()
+                    << " acmModulePath=" << getFullPath()
+                    << " vehicleIdentifier=" << getParentModule()->getFullName()
+                    << " strategyMode=" << strategyMode
+                    << " messageClass="
+                    << (currentMessageIsCritical ? "CRITICAL" : "TELEMETRY")
+                    << " selectedInterface=" << selectedInterface
+                    << " decisionReason=" << decisionReason
+                    << " learningDecisionCounter="
+                    << learningDecisionCounter
+                    << " adaptiveDecisionCounter="
+                    << adaptiveDecisionCounter
+                    << " messageIdentifier=unavailable"
+                    << "\n";
+            }
+
             // ========================================================
             // IEEE 802.11p transmission
             // ========================================================
+
+            const long exp01Sent11pBefore = sent11p;
+            const long exp01SentLoRaBefore = sentLoRa;
 
             if (use11p && app11p != nullptr) {
 
@@ -1293,6 +1521,32 @@ class AdaptiveCommunicationManager : public cSimpleModule
             }
 
 
+            if (exp01DiagnosticsEnabled) {
+                const long requested11p = sent11p - exp01Sent11pBefore;
+                const long requestedLoRa = sentLoRa - exp01SentLoRaBefore;
+                EV_INFO
+                    << "[EXP01_TX]"
+                    << " acmModuleId=" << getId()
+                    << " acmModulePath=" << getFullPath()
+                    << " decisionIndex=" << (selected11p + selectedLoRa + selectedDual)
+                    << " simulationTime=" << simTime()
+                    << " simulationTimeUnit=s"
+                    << " selected11p=" << (use11p ? 1 : 0)
+                    << " selectedLoRa=" << (useLoRa ? 1 : 0)
+                    << " app11pAvailable=" << (app11p != nullptr ? 1 : 0)
+                    << " sent11pBefore=" << exp01Sent11pBefore
+                    << " sent11pAfter=" << sent11p
+                    << " sentLoRaBefore=" << exp01SentLoRaBefore
+                    << " sentLoRaAfter=" << sentLoRa
+                    << " requested11p=" << requested11p
+                    << " requestedLoRa=" << requestedLoRa
+                    << " totalRequests=" << (requested11p + requestedLoRa)
+                    << " selectionMatchesRequests="
+                    << ((requested11p == (use11p ? 1 : 0) &&
+                         requestedLoRa == (useLoRa ? 1 : 0)) ? 1 : 0)
+                    << "\n";
+            }
+
             // ========================================================
             // Next periodic transmission
             // ========================================================
@@ -1330,6 +1584,20 @@ if (msg->arrivedOn("feedbackIn")) {
     if (std::string(msg->getName()) == "AHV2X-11P-SUCCESS") {
 
         if (!pending11p) {
+            if (exp01DiagnosticsEnabled) {
+                EV_INFO
+                    << "[EXP01_FEEDBACK]"
+                    << " acmModuleId=" << getId()
+                    << " acmModulePath=" << getFullPath()
+                    << " simulationTime=" << simTime()
+                    << " simulationTimeUnit=s"
+                    << " interface=IEEE80211P eventType=SUCCESS_FEEDBACK"
+                    << " outcome=IGNORED_NO_PENDING"
+                    << " contextGenerated=" << generated
+                    << " contextMessageClass=" << (currentMessageIsCritical ? "CRITICAL" : "TELEMETRY")
+                    << " pendingBefore=0 correlation=UNVERIFIED"
+                    << "\n";
+            }
             delete msg;
             return;
         }
@@ -1347,6 +1615,26 @@ if (msg->arrivedOn("feedbackIn")) {
 
         const bool deliveredWithinDeadline11p =
             lastDelay11p <= requiredLatency;
+
+        if (exp01DiagnosticsEnabled) {
+            EV_INFO
+                << "[EXP01_FEEDBACK]"
+                << " acmModuleId=" << getId()
+                << " acmModulePath=" << getFullPath()
+                << " simulationTime=" << simTime()
+                << " simulationTimeUnit=s"
+                << " interface=IEEE80211P eventType=SUCCESS_FEEDBACK"
+                << " outcome=ACCEPTED_FEEDBACK"
+                << " contextGenerated=" << generated
+                << " contextMessageClass=" << (currentMessageIsCritical ? "CRITICAL" : "TELEMETRY")
+                << " pendingBefore=1"
+                << " feedbackDelay=" << lastDelay11p
+                << " requiredLatency=" << requiredLatency
+                << " delayUnit=s"
+                << " deadlineSatisfied=" << (deliveredWithinDeadline11p ? 1 : 0)
+                << " correlation=UNVERIFIED"
+                << "\n";
+        }
 
         if (currentMessageIsCritical) {
             if (deliveredWithinDeadline11p)
@@ -1401,6 +1689,23 @@ if (msg->arrivedOn("feedbackIn")) {
         const char *address =
             msg->par("address").stringValue();
 
+        if (exp01DiagnosticsEnabled && !(ownLoRaAddress == address && pendingLoRa)) {
+            EV_INFO
+                << "[EXP01_FEEDBACK]"
+                << " acmModuleId=" << getId()
+                << " acmModulePath=" << getFullPath()
+                << " simulationTime=" << simTime()
+                << " simulationTimeUnit=s"
+                << " interface=LORA eventType=SUCCESS_FEEDBACK"
+                << " outcome=" << (ownLoRaAddress == address ? "IGNORED_NO_PENDING" : "IGNORED_ADDRESS_MISMATCH")
+                << " contextGenerated=" << generated
+                << " contextMessageClass=" << (currentMessageIsCritical ? "CRITICAL" : "TELEMETRY")
+                << " pendingBefore=" << (pendingLoRa ? 1 : 0)
+                << " addressMatches=" << (ownLoRaAddress == address ? 1 : 0)
+                << " correlation=UNVERIFIED"
+                << "\n";
+        }
+
         if (ownLoRaAddress == address && pendingLoRa) {
 
             pendingLoRa = false;
@@ -1416,6 +1721,26 @@ if (msg->arrivedOn("feedbackIn")) {
 
             const bool deliveredWithinDeadlineLoRa =
                 lastDelayLoRa <= requiredLatency;
+
+            if (exp01DiagnosticsEnabled) {
+                EV_INFO
+                    << "[EXP01_FEEDBACK]"
+                    << " acmModuleId=" << getId()
+                    << " acmModulePath=" << getFullPath()
+                    << " simulationTime=" << simTime()
+                    << " simulationTimeUnit=s"
+                    << " interface=LORA eventType=SUCCESS_FEEDBACK"
+                    << " outcome=ACCEPTED_FEEDBACK"
+                    << " contextGenerated=" << generated
+                    << " contextMessageClass=" << (currentMessageIsCritical ? "CRITICAL" : "TELEMETRY")
+                    << " pendingBefore=1"
+                    << " feedbackDelay=" << lastDelayLoRa
+                    << " requiredLatency=" << requiredLatency
+                    << " delayUnit=s"
+                    << " deadlineSatisfied=" << (deliveredWithinDeadlineLoRa ? 1 : 0)
+                    << " correlation=UNVERIFIED"
+                    << "\n";
+            }
 
             if (currentMessageIsCritical) {
                 if (deliveredWithinDeadlineLoRa)
@@ -1491,6 +1816,28 @@ if (msg->arrivedOn("feedbackIn")) {
 
     virtual void finish() override
     {
+        if (exp01DiagnosticsEnabled) {
+            EV_INFO
+                << "[EXP01_TERMINATION]"
+                << " acmModuleId=" << getId()
+                << " acmModulePath=" << getFullPath()
+                << " simulationTime=" << simTime()
+                << " simulationTimeUnit=s"
+                << " eventType=FINISH"
+                << " generated=" << generated
+                << " selected11p=" << selected11p
+                << " selectedLoRa=" << selectedLoRa
+                << " selectedDual=" << selectedDual
+                << " sent11p=" << sent11p
+                << " sentLoRa=" << sentLoRa
+                << " successful11p=" << successful11p
+                << " successfulLoRa=" << successfulLoRa
+                << " satisfiedMessages=" << satisfiedMessages
+                << " pending11p=" << (pending11p ? 1 : 0)
+                << " pendingLoRa=" << (pendingLoRa ? 1 : 0)
+                << "\n";
+        }
+
         double pdr = 0.0;
         double avgDelay = 0.0;
 
