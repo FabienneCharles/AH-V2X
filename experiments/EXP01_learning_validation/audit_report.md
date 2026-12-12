@@ -1,4 +1,4 @@
-# EXP01 — Phase A: Original Implementation Audit
+# EXP01: Phase A: Original Implementation Audit
 
 **Project:** AH-V2X | **Manuscript:** COMNET-D-26-06936  
 **Date:** 2026-12-12  
@@ -7,7 +7,7 @@
 
 ## 1. Executive conclusion
 
-The nominal campaign's effective learning limit and observation window were both 10, not the published source defaults of 20. All ten recovered scalar files record ADAPTIVE, exploration period 10, and seed sets 0–9. Every numeric field in the corresponding repository CSV rows matches the recovered ACM scalar data (relative tolerance 1e-12, absolute tolerance 1e-15). The discrepancy raised by Reviewer 3 is therefore explained at the configuration and aggregate-accounting level. Exact historical executable identity, individual decision reasons and experimental reproducibility are not established. No simulation was run and no original source or result was changed.
+The nominal campaign's effective learning limit and observation window were both 10, not the published source defaults of 20. All ten recovered scalar files record ADAPTIVE, exploration period 10, and seed sets 0-9. Every numeric field in the corresponding repository CSV rows matches the recovered ACM scalar data (relative tolerance 1e-12, absolute tolerance 1e-15). The discrepancy raised by Reviewer 3 is therefore explained at the configuration and aggregate-accounting level. Exact historical executable identity, individual decision reasons and experimental reproducibility are not established. No simulation was run and no original source or result was changed.
 
 ## 2. Evidence and chain of custody
 
@@ -24,20 +24,20 @@ The archive files are read-only inputs for this audit. Preserve them outside the
 | Evidence file (line numbers) | Verified content |
 |---|---|
 | `AdaptiveCommunicationManager.cc.STABLE-ENVELOPE:44,47` and `AdaptiveCommunicationManager.ned.STABLE-ENVELOPE:12` | Learning 10 and exploration 10 in C++; NED observation default 10. |
-| `AdaptiveCommunicationManager.cc.before-unbiased-selection:535–562,577–628` | Mandatory learning; exploration every tenth post-learning decision; fixed 11p preference whenever 11p is feasible; LoRa otherwise if feasible; Dual fallback. |
-| `AdaptiveCommunicationManager.cc.before-acm-parameters:591–668` | When both radios are feasible, select lower last observed delay; otherwise sole feasible radio or Dual fallback. |
+| `AdaptiveCommunicationManager.cc.before-unbiased-selection:535-562,577-628` | Mandatory learning; exploration every tenth post-learning decision; fixed 11p preference whenever 11p is feasible; LoRa otherwise if feasible; Dual fallback. |
+| `AdaptiveCommunicationManager.cc.before-acm-parameters:591-668` | When both radios are feasible, select lower last observed delay; otherwise sole feasible radio or Dual fallback. |
 | `AdaptiveCommunicationManager.ned.before-acm-parameters:12` | Window default 10; learning and exploration not exposed as NED parameters. |
-| `AdaptiveCommunicationManager.ned.bak_before_reviewer_fix:12–14`; `AdaptiveCommunicationManager.cc.bak_before_reviewer_fix:64,93,177–193` | Configurable window, learning and exploration; all default 10. C++ reads parameters and validates positive values. |
-| `AdaptiveCommunicationManager.cc.bak_before_reviewer_fix:815–829,863–877` vs `AdaptiveCommunicationManager.cc.bak_before_utility:815–828,866–879` | Reliability update changes from reception success to delivery within deadline. This is separate from changing the learning/window defaults. |
-| `AdaptiveCommunicationManager.cc.bak_before_utility` vs `AdaptiveCommunicationManager.cc.bak_before_utility_counters:544–750,759–905` | First recovered C++ snapshot containing a distinct UTILITY_ADAPTIVE branch; ADAPTIVE remains distinct. |
-| `AdaptiveCommunicationManager.ned.bak_before_utility:12–25` | Window and learning defaults 20; exploration 10; reliability/latency/cost weights 0.5/0.3/0.2; radio costs both 0.5. |
-| `AdaptiveCommunicationManager.ned:20–33`; `AdaptiveCommunicationManager.cc:279–295` | Published defaults 20/20/10; initializer 10 is overridden at initialization. |
+| `AdaptiveCommunicationManager.ned.bak_before_reviewer_fix:12-14`; `AdaptiveCommunicationManager.cc.bak_before_reviewer_fix:64,93,177-193` | Configurable window, learning and exploration; all default 10. C++ reads parameters and validates positive values. |
+| `AdaptiveCommunicationManager.cc.bak_before_reviewer_fix:815-829,863-877` vs `AdaptiveCommunicationManager.cc.bak_before_utility:815-828,866-879` | Reliability update changes from reception success to delivery within deadline. This is separate from changing the learning/window defaults. |
+| `AdaptiveCommunicationManager.cc.bak_before_utility` vs `AdaptiveCommunicationManager.cc.bak_before_utility_counters:544-750,759-905` | First recovered C++ snapshot containing a distinct UTILITY_ADAPTIVE branch; ADAPTIVE remains distinct. |
+| `AdaptiveCommunicationManager.ned.bak_before_utility:12-25` | Window and learning defaults 20; exploration 10; reliability/latency/cost weights 0.5/0.3/0.2; radio costs both 0.5. |
+| `AdaptiveCommunicationManager.ned:20-33`; `AdaptiveCommunicationManager.cc:279-295` | Published defaults 20/20/10; initializer 10 is overridden at initialization. |
 
 The recovered files establish that the NED defaults changed between the 10/10/10 and 20/20/10 snapshots. They do not establish the exact edit time or the binary used by the nominal run. The recovered scalar parameters demonstrate that the historical runtime exposed configurable learning and exploration; snapshots lacking these parameters cannot be assumed to reproduce the exact historical configuration. Candidate reconstruction: parameterized ADAPTIVE with explicit 10/10/10, tested against the archived outputs. Do not designate a candidate as the original executable without independent evidence.
 
 ## 4. Nominal accounting verification
 
-All ten `.sca` files record `observationWindow=10`, `learningDecisionLimit=10`, `explorationPeriod=10`, `strategyMode=ADAPTIVE`, `spreadingFactor=7` and `payloadBytes=50`. Each seedset is distinct (0–9); this does not establish independence of all random sources, including SUMO.
+All ten `.sca` files record `observationWindow=10`, `learningDecisionLimit=10`, `explorationPeriod=10`, `strategyMode=ADAPTIVE`, `spreadingFactor=7` and `payloadBytes=50`. Each seedset is distinct (0-9); this does not establish independence of all random sources, including SUMO.
 
 | Metric | Total | Mean |
 |---|---:|---:|
@@ -61,11 +61,11 @@ All ten runs satisfy G = S11p + SLoRa + D, T11p = S11p + D, TLoRa = SLoRa + D. U
 | AF03 | CONFIRMED | ADAPTIVE selected, not UTILITY_ADAPTIVE; do not attribute nominal outcomes to utility. |
 | AF04 | CONFIRMED | Historical source evolves from priority selection to lower-delay selection; utility is a separate branch. Exact run implementation unknown. |
 | AF05 | CONFIRMED | Distinct log/scalar IDs; log detail unavailable for matched scalar executions. |
-| AF06 | CONFIRMED | Seed sets 0–9; full random-stream independence NOT ASSESSED. |
+| AF06 | CONFIRMED | Seed sets 0-9; full random-stream independence NOT ASSESSED. |
 | AF07 | CONFIRMED | Source snapshots bracket default change from 10 to 20; exact edit time and binary provenance unresolved. |
-| AF08 | CONFIRMED | sent11p/sentLoRa are request-level counters in current ACM (`simulation/AdaptiveCommunicationManager.cc:1238–1278`); PHY accounting NOT ASSESSED. EXP15. |
-| AF09 | CONFIRMED | Equal abstract radio costs cancel in pairwise utility comparison (`simulation/AdaptiveCommunicationManager.ned:24–33`). EXP15. |
-| AF10 | CONFIRMED | Sensitivity configurations vary window and learning together (`simulation/omnetpp.ini:803–816`). EXP14. |
+| AF08 | CONFIRMED | sent11p/sentLoRa are request-level counters in current ACM (`simulation/AdaptiveCommunicationManager.cc:1238-1278`); PHY accounting NOT ASSESSED. EXP15. |
+| AF09 | CONFIRMED | Equal abstract radio costs cancel in pairwise utility comparison (`simulation/AdaptiveCommunicationManager.ned:24-33`). EXP15. |
+| AF10 | CONFIRMED | Sensitivity configurations vary window and learning together (`simulation/omnetpp.ini:803-816`). EXP14. |
 | AF11 | NOT ASSESSED | Nominal SF7 and 50-byte application parameter recorded; actual PHY payload/airtime and delay semantics unresolved. EXP02. |
 | AF12 | CONFIRMED / NOT ASSESSED | Local 11p feedback uses direct messaging; external LoRa producer location recovered but implementation and provenance unverified. EXP03, EXP16. |
 | AF13 | CONFIRMED | Current single pending state and interface timeouts create possible overlap/deadline misclassification; runtime incidence not assessed. EXP03, EXP11. |

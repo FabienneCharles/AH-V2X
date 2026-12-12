@@ -1,4 +1,4 @@
-# EXP01 — Learning Phase and Transmission Accounting Validation
+# EXP01: Learning Phase and Transmission Accounting Validation
 
 Phase A evidence package, 2026-12-12. Proposed repository destination: `experiments/EXP01_learning_validation/`. Contains documentation and derived evidence only; no simulator source changes or new simulation results.
 
