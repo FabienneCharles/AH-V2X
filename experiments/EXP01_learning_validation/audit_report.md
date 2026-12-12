@@ -1,13 +1,13 @@
 # EXP01: Phase A: Original Implementation Audit
 
-**Project:** AH-V2X | **Manuscript:** COMNET-D-26-06936  
+**Project:** AH-V2X  
 **Date:** 2026-12-12  
 **Status:** Historical and static audit complete within recovered evidence; executable provenance and runtime validation remain open.  
 **Baseline:** v1.0.0 (b7dfc26), revision HEAD 169b14a (user-provided Git comparison: only README.md and CITATION.cff differ).
 
 ## 1. Executive conclusion
 
-The nominal campaign's effective learning limit and observation window were both 10, not the published source defaults of 20. All ten recovered scalar files record ADAPTIVE, exploration period 10, and seed sets 0-9. Every numeric field in the corresponding repository CSV rows matches the recovered ACM scalar data (relative tolerance 1e-12, absolute tolerance 1e-15). The discrepancy raised by Reviewer 3 is therefore explained at the configuration and aggregate-accounting level. Exact historical executable identity, individual decision reasons and experimental reproducibility are not established. No simulation was run and no original source or result was changed.
+The nominal campaign's effective learning limit and observation window were both 10, not the published source defaults of 20. All ten recovered scalar files record ADAPTIVE, exploration period 10, and seed sets 0-9. Every numeric field in the corresponding repository CSV rows matches the recovered ACM scalar data (relative tolerance 1e-12, absolute tolerance 1e-15). The identified discrepancy is therefore explained at the configuration and aggregate-accounting level. Exact historical executable identity, individual decision reasons and experimental reproducibility are not established. No simulation was run and no original source or result was changed.
 
 ## 2. Evidence and chain of custody
 
